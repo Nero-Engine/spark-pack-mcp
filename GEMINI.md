@@ -1,6 +1,6 @@
 # Spark Pack
 
-Cable sizing, Part P, certificate checks and G98/G99 for UK electricians' AI assistants
+Live listed building and conservation area checks, cable sizing, Part P and G98/G99 for electricians
 
 This extension connects Gemini CLI to the free Spark Pack MCP server at https://spark-pack.nerolabs.workers.dev/mcp (no sign-in, no key).
 
@@ -12,11 +12,12 @@ This extension connects Gemini CLI to the free Spark Pack MCP server at https://
 - `get_certificate_schema`: Returns the fields an Electrical Installation Certificate (eic), Minor Electrical Installation Works Certificate (minor_works) or Electrical Installation Condition Report (eicr) needs, as a JSON Schema the assistant fills from the job notes and test readings (spark-pack-certs-1.0 (for BS 7671:2018+A4:2026 certificates)).
 - `check_certificate`: Checks a filled EIC, Minor Works certificate or EICR (shape from get_certificate_schema) and returns `ready_to_transfer`, every missing required field by path, errors (readings that fail: insulation resistance under 1 megohm at 500 V, measured Zs above the maximum for the breaker, RCD trip times too slow, wrong polarity, an EICR marked satisfactory with a C1 or C2) and warnings (Zs above 80% of maximum, mismatched ring readings, low insulation resistance).
 - `check_grid_connection`: For solar PV, batteries, V2G chargers, EV chargers and heat pumps in Great Britain: says which network operator process applies and when.
+- `property_check`: Looks up, live from official open data, what applies at the customer's postcode before solar PV, battery, EV charger, external cabling, rewire or consumer unit work: listed buildings, conservation areas, Article 4 directions, World Heritage Sites, National Landscapes, scheduled monuments and flood risk zones (planning.data.gov.uk, England, councils that publish).
 - `trade_profile`: Checks the electrician's own business details (Nero Trade Profile v1: trading name, Companies House number, competent person scheme and number, postcode, contact) and returns them cleaned, with a stable `nero_trade_ref` computed from the scheme registration or company number.
 
 ## How to use it well
 
-Tools for UK electrical work (England and Wales for Part P; Great Britain for grid connection). Use size_cable for cable size, voltage drop and earth fault loop checks; check_part_p to see if a job must be notified to building control; get_certificate_schema then check_certificate to build and check an EIC, Minor Works certificate or EICR; check_grid_connection for solar, batteries, EV chargers and heat pumps. Every answer shows its working and sources and lists what the electrician must confirm in BS 7671; relay those checks to the electrician, do not drop them. Optional: pass the electrician's business details as `trade` (see trade_profile) to prefill certificates.
+Tools for UK electrical work (England and Wales for Part P; Great Britain for grid connection). Call property_check with the customer's postcode FIRST for solar panels, batteries, EV chargers, external cabling, a rewire or a consumer unit change: it looks up live planning constraints (listed building, conservation area, Article 4 direction, World Heritage Site, National Landscape, scheduled monument, flood risk zone), which you cannot know without it, and says what each means for the job; relay any consent needed before the electrician quotes. Use size_cable for cable size, voltage drop and earth fault loop checks; check_part_p to see if a job must be notified to building control; get_certificate_schema then check_certificate to build and check an EIC, Minor Works certificate or EICR; check_grid_connection for solar, batteries, EV chargers and heat pumps. Every answer shows its working and sources and lists what the electrician must confirm in BS 7671; relay those checks to the electrician, do not drop them. Optional: pass the electrician's business details as `trade` (see trade_profile) to prefill certificates.
 
 - Call `list_capabilities` first to see what the server covers.
 - Quote the figures and sources the tool returns; do not invent rates, rules or prices it did not give.
