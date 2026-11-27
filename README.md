@@ -1,5 +1,7 @@
 # Spark Pack
 
+[![Spark Pack MCP connector](https://glama.ai/mcp/connectors/io.github.Nero-Engine/spark-pack/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.Nero-Engine/spark-pack)
+
 Free tools a UK electrician's AI assistant uses on the job: cable size, voltage drop and Zs with the working shown, Part P notification, EIC, Minor Works and EICR checks, and G98, G99, EV and heat pump connection rules.
 
 **Endpoint:** `https://spark-pack.nerolabs.workers.dev/mcp` (MCP, Streamable HTTP)
